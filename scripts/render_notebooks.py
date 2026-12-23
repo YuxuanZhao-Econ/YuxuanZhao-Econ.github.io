@@ -26,6 +26,15 @@ CATEGORIES = {
     "HANK": "Krusell–Smith method",
 }
 
+# Notebooks listed on the Deep Learning Foundations page instead of the homepage.
+FOUNDATIONS_URL = "/notebooks/deep-learning-macro/foundations/"
+FOUNDATIONS = {
+    "notebooks/deep-learning-macro/intro-to-deep-learning/index.html",
+    "notebooks/deep-learning-macro/grokking/index.html",
+    "notebooks/deep-learning-macro/text-classification/index.html",
+    "notebooks/deep-learning-macro/neural-architectures/index.html",
+}
+
 
 @dataclass(frozen=True)
 class NotebookPage:
@@ -205,7 +214,13 @@ def render_page(page: NotebookPage, body: str, inline_css: str, language: str) -
     title = html.escape(page.title)
     description = html.escape(page.description)
     description_attr = html.escape(page.description, quote=True)
-    category = html.escape(CATEGORIES.get(page.repository, page.repository))
+    if page.output_path in FOUNDATIONS:
+        category = parent_label = "Deep learning foundations"
+        parent_url = FOUNDATIONS_URL
+    else:
+        category = html.escape(CATEGORIES.get(page.repository, page.repository))
+        parent_label = "Computational methods"
+        parent_url = "/#computational-methods"
     source_url = html.escape(page.source_url, quote=True)
     canonical = f"https://www.yuxuan-zhao.com/{page.output_path.removesuffix('index.html')}"
     language_label = html.escape(language or "Julia")
@@ -258,7 +273,7 @@ def render_page(page: NotebookPage, body: str, inline_css: str, language: str) -
         <p class="notebook-description">{description}</p>
         <p class="notebook-meta">{language_label}</p>
         <nav class="notebook-utility" aria-label="Notebook links">
-          <a href="/#computational-methods">← Computational methods</a>
+          <a href="{parent_url}">← {parent_label}</a>
           <span aria-hidden="true">·</span>
           <a href="{source_url}" target="_blank" rel="noreferrer">View source ↗</a>
         </nav>
@@ -270,7 +285,7 @@ def render_page(page: NotebookPage, body: str, inline_css: str, language: str) -
     </main>
 
     <footer class="notebook-footer">
-      <div><span>Yuxuan Zhao · Minneapolis</span><a href="/#computational-methods">Computational methods ↑</a></div>
+      <div><span>Yuxuan Zhao · Minneapolis</span><a href="{parent_url}">{parent_label} ↑</a></div>
     </footer>
 
     <script>
