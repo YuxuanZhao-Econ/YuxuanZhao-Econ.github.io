@@ -90,6 +90,15 @@ NOTEBOOKS = (
         source_link="/notebooks/deep-learning-macro/neural-architectures/Intro_NLP_Part2_Sequence_Models.ipynb",
     ),
     NotebookPage(
+        repository="DeepLearningMacro",
+        source_path="notebooks/Grokking.ipynb",
+        output_path="notebooks/deep-learning-macro/grokking/index.html",
+        title="Grokking",
+        description="A small neural network that memorizes modular addition first and learns the rule much later.",
+        local_source_path="notebooks/deep-learning-macro/grokking/Grokking.ipynb",
+        source_link="https://github.com/YuxuanZhao-Econ/YuxuanZhao-Econ.github.io/blob/main/notebooks/deep-learning-macro/grokking/Grokking.ipynb",
+    ),
+    NotebookPage(
         repository="sequence_space_jacobian",
         source_path="notebooks/KS1998.ipynb",
         output_path="notebooks/sequence-space-jacobian/krusell-smith/index.html",
